@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ta Bacana – Pizzería & Restaurante | Fray Bentos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Oswald:wght@300;400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+/* ── VARIABLES ─────────────────────────────────── */
+:root{
+  --rojo:#c0392b; --rojo2:#a93226;
+  --naranja:#e67e22; --dorado:#f39c12; --dorado2:#ffd47a;
+  --crema:#fdf6ec; --cafe:#3d1c00; --cafe2:#6b3a1f; --cafe3:#2a1200;
+  --gris:#2c2c2c; --blanco:#ffffff;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Lato',sans-serif;background:var(--crema);color:var(--gris);overflow-x:hidden}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--cafe3)}
+::-webkit-scrollbar-thumb{background:var(--dorado);border-radius:3px}
+
+/* ── NAV ───────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  background:rgba(42,18,0,.97);backdrop-filter:blur(12px);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5vw;height:66px;border-bottom:2px solid var(--dorado);
+  transition:box-shadow .3s;
+}
+nav.scrolled{box-shadow:0 4px 30px rgba(0,0,0,.5)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--dorado);letter-spacing:1px;text-decoration:none;display:flex;align-items:center;gap:.4rem}
+.nav-logo span{color:var(--naranja)}
+.nav-links{display:flex;gap:1.2rem;list-style:none;align-items:center}
+.nav-links a{font-family:'Oswald',sans-serif;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;color:#e8d5bb;text-decoration:none;padding:.3rem 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.nav-links a:hover{color:var(--dorado);border-color:var(--dorado)}
+.nav-cta{background:var(--rojo)!important;color:#fff!important;padding:.4rem 1rem!important;border-radius:4px!important;border-bottom:none!important}
+.nav-cta:hover{background:var(--rojo2)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger span{width:26px;height:2px;background:var(--dorado);border-radius:2px;transition:.3s}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+/* ── TICKER ─────────────────────────────────────── */
+.ticker{background:var(--rojo);overflow:hidden;height:36px;display:flex;align-items:center;margin-top:66px;border-bottom:2px solid var(--rojo2)}
+.ticker-track{display:flex;animation:marquee 32s linear infinite;white-space:nowrap}
+.ticker-item{font-family:'Oswald',sans-serif;font-size:.74rem;letter-spacing:2px;text-transform:uppercase;color:#fff;padding:0 2rem;display:flex;align-items:center;gap:.5rem}
+.tdot{color:var(--dorado2)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── HERO ────────────────────────────────────────── */
+#hero{
+  min-height:calc(100vh - 102px);position:relative;
+  background:linear-gradient(165deg,rgba(42,18,0,.88) 0%,rgba(192,57,43,.55) 55%,rgba(230,126,34,.28) 100%),
+    url('https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1800&q=85') center/cover no-repeat;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:60px 5vw 80px;overflow:hidden;
+}
+.hero-arch{position:absolute;border-radius:50%;border:1px solid rgba(243,156,18,.1);pointer-events:none}
+.ember{position:absolute;border-radius:50%;pointer-events:none;animation:floatUp var(--dur) var(--delay) ease-in infinite;opacity:0}
+@keyframes floatUp{0%{transform:translateY(0) translateX(0) scale(1);opacity:0}10%{opacity:.9}80%{opacity:.3}100%{transform:translateY(-110vh) translateX(var(--drift)) scale(.2);opacity:0}}
+.hero-eyebrow{font-family:'Oswald',sans-serif;font-size:.78rem;letter-spacing:5px;text-transform:uppercase;color:var(--dorado2);margin-bottom:1.2rem;opacity:0;animation:fadeUp .7s .2s forwards;display:flex;align-items:center;gap:.8rem}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';display:block;width:36px;height:1px;background:var(--dorado)}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(4rem,14vw,9rem);font-weight:900;color:#fff;line-height:.9;margin-bottom:.5rem;opacity:0;animation:fadeUp .8s .35s forwards;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.hero-title .ac{color:var(--dorado);font-style:italic}
+.hero-sub{font-family:'Oswald',sans-serif;font-size:clamp(.9rem,2.5vw,1.25rem);color:#f5dfc0;letter-spacing:4px;text-transform:uppercase;margin-bottom:1.8rem;opacity:0;animation:fadeUp .7s .55s forwards}
+.hero-sep{width:70px;height:2px;background:linear-gradient(90deg,transparent,var(--dorado),transparent);margin:0 auto 1.8rem;opacity:0;animation:fadeUp .6s .65s forwards}
+.hero-badges{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:2.5rem;opacity:0;animation:fadeUp .7s .75s forwards}
+.badge{background:rgba(255,255,255,.1);border:1px solid rgba(243,156,18,.4);color:#fde8c7;font-family:'Oswald',sans-serif;font-size:.73rem;letter-spacing:1.5px;text-transform:uppercase;padding:.4rem 1rem;border-radius:50px;backdrop-filter:blur(6px);transition:background .2s,transform .2s}
+.badge:hover{background:rgba(243,156,18,.25);transform:translateY(-2px)}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeUp .7s .95s forwards}
+.btn-red{background:var(--rojo);color:#fff;font-family:'Oswald',sans-serif;font-size:.95rem;letter-spacing:2px;text-transform:uppercase;padding:.9rem 2.4rem;border:none;cursor:pointer;border-radius:4px;text-decoration:none;box-shadow:0 4px 20px rgba(192,57,43,.5);transition:background .2s,transform .15s}
+.btn-red:hover{background:var(--rojo2);transform:translateY(-3px)}
+.btn-green{background:#25D366;color:#fff;font-family:'Oswald',sans-serif;font-size:.95rem;letter-spacing:2px;text-transform:uppercase;padding:.9rem 2.4rem;border-radius:4px;text-decoration:none;display:flex;align-items:center;gap:.6rem;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:background .2s,transform .15s}
+.btn-green:hover{background:#1ebe5c;transform:translateY(-3px)}
+.scroll-arrow{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;font-family:'Oswald',sans-serif;font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:rgba(243,156,18,.7);animation:bounce 2.5s infinite}
+.scroll-arrow::after{content:'↓';font-size:1.2rem}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}55%{transform:translateX(-50%) translateY(8px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* ── STATS ───────────────────────────────────────── */
+.stats-strip{background:linear-gradient(135deg,var(--cafe3),var(--cafe));display:flex;flex-wrap:wrap;justify-content:center;border-top:3px solid var(--dorado);border-bottom:3px solid var(--dorado)}
+.stat-item{flex:1;min-width:160px;padding:2.2rem 1.5rem;text-align:center;border-right:1px solid rgba(243,156,18,.15);transition:background .25s;cursor:default}
+.stat-item:last-child{border-right:none}
+.stat-item:hover{background:rgba(255,255,255,.04)}
+.stat-num{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3rem);font-weight:900;color:var(--dorado);line-height:1}
+.stat-unit{font-family:'Oswald',sans-serif;font-size:.95rem;color:var(--naranja)}
+.stat-label{font-family:'Oswald',sans-serif;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:#b09070;margin-top:.4rem}
+
+/* ── GALLERY ─────────────────────────────────────── */
+.gallery-strip{display:flex;overflow:hidden;height:200px}
+.gallery-strip a{flex:1;min-width:0;overflow:hidden;position:relative;display:block}
+.gallery-strip a img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .4s;filter:brightness(.68) saturate(1.1)}
+.gallery-strip a:hover img{transform:scale(1.08);filter:brightness(.95) saturate(1.3)}
+.gal-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(42,18,0,.88));font-family:'Oswald',sans-serif;font-size:.76rem;letter-spacing:2px;text-transform:uppercase;color:var(--dorado2);padding:.8rem .7rem .5rem;transform:translateY(100%);transition:transform .35s}
+.gallery-strip a:hover .gal-label{transform:translateY(0)}
+
+/* ── SECTION SHARED ──────────────────────────────── */
+section{padding:88px 5vw}
+.section-label{font-family:'Oswald',sans-serif;font-size:.73rem;letter-spacing:4px;text-transform:uppercase;color:var(--naranja);margin-bottom:.5rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3rem);font-weight:900;color:var(--cafe);line-height:1.1;margin-bottom:1rem}
+.section-title span{color:var(--rojo)}
+.divider{width:56px;height:4px;background:linear-gradient(90deg,var(--rojo),var(--dorado));border-radius:2px;margin-bottom:2.5rem}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ── NOSOTROS ────────────────────────────────────── */
+#nosotros{background:var(--cafe);position:relative;overflow:hidden}
+#nosotros::before{content:'"';position:absolute;right:4vw;top:-2rem;font-family:'Playfair Display',serif;font-size:22rem;font-weight:900;color:rgba(255,255,255,.025);line-height:1;pointer-events:none;user-select:none}
+#nosotros .section-title{color:#fff}
+#nosotros .section-label{color:var(--dorado)}
+.nos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+.nos-card{background:rgba(255,255,255,.05);border:1px solid rgba(243,156,18,.18);border-radius:12px;padding:2rem 1.5rem;text-align:center;transition:background .3s,transform .3s,border-color .3s;cursor:default}
+.nos-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);border-color:rgba(243,156,18,.5)}
+.nos-icon{font-size:2.4rem;margin-bottom:1rem;display:block;animation:wiggle 5s ease-in-out infinite}
+@keyframes wiggle{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-8deg)}95%{transform:rotate(8deg)}}
+.nos-card h3{font-family:'Oswald',sans-serif;font-size:.98rem;color:var(--dorado);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.6rem}
+.nos-card p{font-size:.86rem;color:#cbb89a;line-height:1.7}
+
+/* ── MENÚ ────────────────────────────────────────── */
+#menu{background:var(--crema)}
+.menu-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2.5rem}
+.tab-btn{font-family:'Oswald',sans-serif;font-size:.76rem;letter-spacing:1.5px;text-transform:uppercase;padding:.48rem 1rem;border:2px solid #d5b89a;background:transparent;color:var(--cafe2);border-radius:40px;cursor:pointer;transition:.2s}
+.tab-btn:hover,.tab-btn.active{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.menu-panel{display:none}.menu-panel.active{display:block}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.9rem}
+.menu-item{background:#fff;border:1px solid #ecdcc8;border-radius:10px;padding:1rem 1.2rem;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(0,0,0,.05);transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+.menu-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--dorado),var(--naranja));transform:scaleY(0);transform-origin:bottom;transition:transform .3s}
+.menu-item:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.12);border-color:#f0c890}
+.menu-item:hover::before{transform:scaleY(1)}
+.item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
+.item-name{font-family:'Oswald',sans-serif;font-size:.97rem;font-weight:600;color:var(--cafe);letter-spacing:.5px}
+.item-price{font-family:'Oswald',sans-serif;font-size:1.03rem;font-weight:700;color:var(--rojo);white-space:nowrap;flex-shrink:0}
+.item-desc{font-size:.75rem;color:#999;margin-top:.3rem;line-height:1.5}
+.item-tag{display:inline-block;margin-top:.5rem;font-size:.62rem;font-family:'Oswald',sans-serif;letter-spacing:1px;text-transform:uppercase;padding:.2rem .6rem;border-radius:20px}
+.tag-gf{background:#e8f5e9;color:#2e7d32}
+.tag-esp{background:#fff3e0;color:#e65100}
+.tag-promo{background:#fce4ec;color:#b71c1c}
+.menu-sub{font-family:'Oswald',sans-serif;font-size:.73rem;text-transform:uppercase;letter-spacing:2px;color:var(--naranja);margin:1.5rem 0 .6rem;padding-left:.7rem;border-left:3px solid var(--naranja)}
+
+/* ── HORARIOS ────────────────────────────────────── */
+#horarios{background:linear-gradient(145deg,#1a0800,var(--cafe),#2a0e00);color:#fff;position:relative;overflow:hidden}
+#horarios::after{content:'';position:absolute;right:-10%;bottom:-10%;width:500px;height:500px;border-radius:50%;border:80px solid rgba(192,57,43,.06);pointer-events:none}
+#horarios .section-title{color:#fff}
+#horarios .section-label{color:var(--dorado)}
+.hor-flex{display:flex;flex-wrap:wrap;gap:3rem;align-items:flex-start}
+.hor-table{flex:1;min-width:240px}
+.hor-row{display:flex;justify-content:space-between;padding:.8rem 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.9rem;gap:1rem}
+.hor-row:last-child{border-bottom:none}
+.hor-dia{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:1px;opacity:.75}
+.hor-hora{font-weight:700;color:var(--dorado2)}
+.hor-cerrado .hor-hora{color:#f48fb1;opacity:.7}
+.hor-info{flex:1;min-width:240px;display:flex;flex-direction:column;gap:1rem}
+.info-box{background:rgba(255,255,255,.06);border:1px solid rgba(243,156,18,.2);border-radius:10px;padding:1.3rem 1.4rem;transition:background .25s}
+.info-box:hover{background:rgba(255,255,255,.1)}
+.info-box h3{font-family:'Oswald',sans-serif;font-size:.86rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--dorado);margin-bottom:.5rem}
+.info-box p{font-size:.86rem;opacity:.88;line-height:1.7}
+
+/* ── REVIEWS ─────────────────────────────────────── */
+#reviews{background:#fff8f0;position:relative}
+#reviews::before{content:'★★★★★';position:absolute;right:4vw;top:3rem;font-size:8rem;color:rgba(243,156,18,.05);pointer-events:none;user-select:none;line-height:1}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem}
+.review-card{background:#fff;border-radius:12px;padding:1.6rem;box-shadow:0 2px 16px rgba(0,0,0,.07);border-top:3px solid var(--dorado);transition:transform .3s,box-shadow .3s;position:relative}
+.review-card:hover{transform:translateY(-5px);box-shadow:0 8px 32px rgba(0,0,0,.12)}
+.review-card::before{content:'"';position:absolute;top:.4rem;right:1rem;font-family:'Playfair Display',serif;font-size:4rem;color:rgba(243,156,18,.12);line-height:1}
+.stars{color:var(--dorado);font-size:.95rem;margin-bottom:.6rem;letter-spacing:2px}
+.review-text{font-size:.87rem;line-height:1.75;color:#555;margin-bottom:1rem}
+.review-author{font-family:'Oswald',sans-serif;font-size:.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--cafe2)}
+.review-date{font-size:.7rem;color:#bbb;margin-top:.2rem}
+
+/* ── PEDIDOS ─────────────────────────────────────── */
+#pedidos{background:var(--crema)}
+.pedidos-layout{display:grid;grid-template-columns:1fr 340px;gap:2.5rem;align-items:start}
+.cat-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+.cat-btn{font-family:'Oswald',sans-serif;font-size:.76rem;letter-spacing:1.5px;text-transform:uppercase;padding:.45rem 1rem;border:2px solid #d5b89a;background:transparent;color:var(--cafe2);border-radius:40px;cursor:pointer;transition:.2s}
+.cat-btn:hover,.cat-btn.active{background:var(--naranja);border-color:var(--naranja);color:#fff}
+.cat-panel{display:none}.cat-panel.active{display:block}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.9rem}
+.prod-card{background:#fff;border:1px solid #ecdcc8;border-radius:12px;padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.6rem;box-shadow:0 2px 8px rgba(0,0,0,.05);transition:transform .2s,box-shadow .2s}
+.prod-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.1)}
+.prod-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
+.prod-nombre{font-family:'Oswald',sans-serif;font-size:.95rem;font-weight:600;color:var(--cafe);letter-spacing:.4px;line-height:1.3}
+.prod-precio{font-family:'Oswald',sans-serif;font-size:1rem;font-weight:700;color:var(--rojo);white-space:nowrap;flex-shrink:0}
+.prod-desc{font-size:.73rem;color:#aaa;line-height:1.5}
+.prod-footer{display:flex;align-items:center;justify-content:space-between;margin-top:.2rem}
+.qty-ctrl{display:flex;align-items:center;gap:.5rem}
+.qty-btn{width:28px;height:28px;border-radius:50%;border:2px solid #e0cbb5;background:transparent;color:var(--cafe2);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;transition:.2s;font-weight:700;padding:0}
+.qty-btn:hover{background:var(--naranja);border-color:var(--naranja);color:#fff}
+.qty-num{font-family:'Oswald',sans-serif;font-size:.95rem;font-weight:600;color:var(--cafe);min-width:20px;text-align:center}
+.btn-add{font-family:'Oswald',sans-serif;font-size:.72rem;letter-spacing:1px;text-transform:uppercase;padding:.4rem .9rem;background:var(--rojo);color:#fff;border:none;border-radius:6px;cursor:pointer;transition:background .2s,transform .15s;white-space:nowrap}
+.btn-add:hover{background:var(--rojo2)}
+.btn-add.in-cart{background:#25D366}
+
+/* CARRITO */
+.cart-wrap{position:sticky;top:86px}
+.cart-box{background:var(--cafe);border-radius:16px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.3)}
+.cart-header{background:var(--cafe3);padding:1.2rem 1.4rem;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--dorado)}
+.cart-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--dorado)}
+.cart-badge{background:var(--rojo);color:#fff;font-family:'Oswald',sans-serif;font-size:.7rem;padding:.2rem .6rem;border-radius:20px;font-weight:700}
+.cart-items{padding:1rem 1.2rem;max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:.6rem}
+.cart-items::-webkit-scrollbar{width:4px}
+.cart-items::-webkit-scrollbar-thumb{background:rgba(243,156,18,.4);border-radius:2px}
+.cart-empty{text-align:center;padding:2rem 1rem;color:#7a6050;font-family:'Oswald',sans-serif;font-size:.73rem;letter-spacing:2px;text-transform:uppercase;line-height:1.8}
+.cart-empty-icon{font-size:2.2rem;display:block;margin-bottom:.5rem}
+.cart-item{display:flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.06);border-radius:8px;padding:.6rem .8rem}
+.ci-name{flex:1;font-size:.83rem;color:#e8d5bb;line-height:1.3}
+.ci-qty{font-family:'Oswald',sans-serif;font-size:.78rem;color:var(--dorado);white-space:nowrap}
+.ci-price{font-family:'Oswald',sans-serif;font-size:.86rem;font-weight:700;color:var(--dorado2);white-space:nowrap}
+.ci-del{background:transparent;border:none;color:#7a6050;font-size:.9rem;cursor:pointer;padding:.1rem .3rem;transition:color .2s;flex-shrink:0;line-height:1}
+.ci-del:hover{color:var(--rojo)}
+.cart-footer{padding:1.2rem 1.4rem;border-top:1px solid rgba(255,255,255,.08)}
+.cart-total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.cart-total-label{font-family:'Oswald',sans-serif;font-size:.73rem;letter-spacing:2px;text-transform:uppercase;color:#9a7860}
+.cart-total-num{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--dorado)}
+.cart-form{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1rem}
+.cart-form input,.cart-form select,.cart-form textarea{font-family:'Lato',sans-serif;font-size:.87rem;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.12);border-radius:8px;padding:.6rem .9rem;color:#fff;outline:none;width:100%;transition:border-color .2s}
+.cart-form input::placeholder,.cart-form textarea::placeholder{color:rgba(255,255,255,.35)}
+.cart-form input:focus,.cart-form select:focus,.cart-form textarea:focus{border-color:var(--dorado)}
+.cart-form select option{background:var(--cafe)}
+.cart-form textarea{resize:none;min-height:56px;font-size:.82rem}
+.btn-send-order{width:100%;background:linear-gradient(135deg,#25D366,#1ebe5c);color:#fff;font-family:'Oswald',sans-serif;font-size:.9rem;letter-spacing:2px;text-transform:uppercase;padding:1rem;border:none;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.6rem;box-shadow:0 4px 16px rgba(37,211,102,.4);transition:transform .15s,box-shadow .2s,opacity .2s}
+.btn-send-order:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,.5)}
+.btn-send-order:disabled{opacity:.45;cursor:not-allowed}
+.btn-clear-cart{width:100%;margin-top:.5rem;background:transparent;border:1px solid rgba(255,255,255,.1);color:#7a6050;font-family:'Oswald',sans-serif;font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;padding:.5rem;border-radius:6px;cursor:pointer;transition:.2s}
+.btn-clear-cart:hover{border-color:var(--rojo);color:var(--rojo)}
+
+/* FAB mobile */
+.cart-fab{display:none;position:fixed;bottom:5.5rem;right:1.5rem;z-index:990;background:var(--cafe);border:2px solid var(--dorado);color:var(--dorado);font-family:'Oswald',sans-serif;font-size:.75rem;letter-spacing:1px;text-transform:uppercase;padding:.6rem 1.1rem;border-radius:40px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4);align-items:center;gap:.5rem;transition:.2s}
+.cart-fab:hover{background:var(--dorado);color:var(--cafe)}
+.fab-num{background:var(--rojo);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700}
+
+/* ── RESERVAS ────────────────────────────────────── */
+#reservas{background:var(--cafe);position:relative;overflow:hidden}
+#reservas::before{content:'';position:absolute;left:-200px;top:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(192,57,43,.12) 0%,transparent 70%);pointer-events:none}
+#reservas .section-title{color:#fff}
+#reservas .section-label{color:var(--dorado)}
+.res-layout{display:grid;grid-template-columns:300px 1fr;gap:2.5rem;align-items:start}
+.res-info{display:flex;flex-direction:column;gap:1rem}
+.res-card{display:flex;align-items:flex-start;gap:1rem;background:rgba(255,255,255,.06);border:1px solid rgba(243,156,18,.18);border-radius:10px;padding:1.1rem 1.2rem;transition:background .25s,transform .25s}
+.res-card:hover{background:rgba(255,255,255,.11);transform:translateX(4px)}
+.res-icon{font-size:1.4rem;flex-shrink:0;margin-top:2px}
+.res-card h4{font-family:'Oswald',sans-serif;font-size:.86rem;text-transform:uppercase;letter-spacing:1px;color:var(--dorado);margin-bottom:.3rem}
+.res-card p{font-size:.81rem;color:#cbb89a;line-height:1.65}
+.res-card strong{color:var(--dorado2)}
+.res-form-wrap{background:#fff;border-radius:16px;padding:2.4rem;box-shadow:0 12px 48px rgba(0,0,0,.4);position:relative;overflow:hidden}
+.res-form-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--rojo),var(--naranja),var(--dorado))}
+.form-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--cafe);margin-bottom:1.5rem}
+.res-form{display:flex;flex-direction:column;gap:1.2rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-group{display:flex;flex-direction:column;gap:.4rem}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-family:'Oswald',sans-serif;font-size:.72rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--cafe2)}
+.form-group input,.form-group select,.form-group textarea{font-family:'Lato',sans-serif;font-size:.92rem;color:var(--gris);background:#fdf8f4;border:1.5px solid #e0cbb5;border-radius:8px;padding:.7rem 1rem;outline:none;width:100%;transition:border-color .2s,box-shadow .2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--naranja);box-shadow:0 0 0 3px rgba(230,126,34,.15)}
+.form-group textarea{resize:vertical;min-height:80px}
+.sector-opts{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.2rem}
+.sector-chip{cursor:pointer}
+.sector-chip input{display:none}
+.sector-chip span{display:inline-block;font-family:'Oswald',sans-serif;font-size:.76rem;letter-spacing:1px;text-transform:uppercase;padding:.5rem 1rem;border:2px solid #e0cbb5;border-radius:40px;color:var(--cafe2);background:#fdf8f4;transition:.2s;user-select:none}
+.sector-chip input:checked+span{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.btn-reserve{width:100%;background:linear-gradient(135deg,#25D366,#1ebe5c);color:#fff;font-family:'Oswald',sans-serif;font-size:1rem;letter-spacing:2px;text-transform:uppercase;padding:1.1rem;border:none;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.7rem;box-shadow:0 4px 20px rgba(37,211,102,.4);margin-top:.5rem;transition:transform .15s,box-shadow .2s}
+.btn-reserve:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(37,211,102,.5)}
+.wha-note{text-align:center;font-size:.72rem;color:#aaa;margin-top:.7rem;line-height:1.5}
+.wha-note strong{color:#25D366}
+.res-success{display:none;flex-direction:column;align-items:center;text-align:center;padding:2.5rem 1rem;gap:.8rem}
+.res-success.show{display:flex}
+.success-icon{font-size:3.5rem;animation:popIn .5s ease}
+@keyframes popIn{0%{transform:scale(0)}80%{transform:scale(1.15)}100%{transform:scale(1)}}
+.res-success h3{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--cafe)}
+.res-success p{font-size:.9rem;color:#666;line-height:1.7}
+.btn-wha-link{display:flex;align-items:center;gap:.6rem;background:#25D366;color:#fff;font-family:'Oswald',sans-serif;font-size:.86rem;letter-spacing:1.5px;text-transform:uppercase;padding:.8rem 2rem;border-radius:8px;text-decoration:none;margin-top:.5rem;transition:background .2s}
+.btn-wha-link:hover{background:#1ebe5c}
+.btn-new{background:transparent;border:2px solid var(--cafe2);color:var(--cafe2);font-family:'Oswald',sans-serif;font-size:.76rem;letter-spacing:1.5px;text-transform:uppercase;padding:.5rem 1.6rem;border-radius:40px;cursor:pointer;transition:.2s;margin-top:.3rem}
+.btn-new:hover{background:var(--cafe2);color:#fff}
+
+/* ── FLOAT WHA ───────────────────────────────────── */
+.float-wha{position:fixed;bottom:2rem;right:2rem;z-index:990;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:1.6rem;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,.6);animation:wha-pulse 2.5s ease-in-out infinite;transition:transform .2s}
+.float-wha:hover{transform:scale(1.12)}
+@keyframes wha-pulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.6),0 0 0 0 rgba(37,211,102,.35)}50%{box-shadow:0 4px 20px rgba(37,211,102,.6),0 0 0 14px rgba(37,211,102,0)}}
+.float-wha-tip{position:absolute;right:68px;top:50%;transform:translateY(-50%);background:var(--cafe3);color:#fff;font-family:'Oswald',sans-serif;font-size:.7rem;letter-spacing:1px;text-transform:uppercase;padding:.4rem .8rem;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+.float-wha:hover .float-wha-tip{opacity:1}
+
+/* ── FOOTER ──────────────────────────────────────── */
+footer{background:var(--cafe3);color:#c5a47a;padding:4rem 5vw 2rem;border-top:3px solid rgba(243,156,18,.25)}
+.footer-inner{display:flex;flex-wrap:wrap;gap:3rem;justify-content:space-between;margin-bottom:3rem}
+.footer-brand{flex:1;min-width:200px}
+.footer-logo{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--dorado);margin-bottom:.5rem}
+.footer-tagline{font-family:'Oswald',sans-serif;font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:#8a6850;margin-bottom:1rem}
+.footer-brand p{font-size:.84rem;color:#9a7860;line-height:1.7;max-width:240px}
+.footer-col{flex:1;min-width:150px}
+.footer-col h4{font-family:'Oswald',sans-serif;font-size:.78rem;text-transform:uppercase;letter-spacing:2px;color:var(--dorado);margin-bottom:1rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.footer-col a{font-size:.83rem;color:#9a7860;text-decoration:none;transition:color .2s,padding-left .2s}
+.footer-col a:hover{color:var(--dorado2);padding-left:4px}
+.footer-col p{font-size:.83rem;color:#9a7860;line-height:1.7}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:1.5rem;text-align:center;font-size:.73rem;color:#7a6050}
+.footer-bottom span{color:var(--rojo)}
+
+/* ── RESPONSIVE ──────────────────────────────────── */
+@media(max-width:900px){
+  .res-layout{grid-template-columns:1fr}
+  .pedidos-layout{grid-template-columns:1fr}
+  .cart-wrap{position:fixed;bottom:0;left:0;right:0;top:auto;z-index:888;display:none;max-height:80vh;overflow-y:auto}
+  .cart-wrap.open{display:block}
+  .cart-fab{display:flex}
+  .gallery-strip{height:150px}
+}
+@media(max-width:680px){
+  .nav-links{display:none;flex-direction:column;position:absolute;top:66px;left:0;right:0;background:rgba(42,18,0,.98);padding:1.5rem 5vw;gap:1.1rem;border-bottom:2px solid var(--dorado)}
+  .nav-links.open{display:flex}
+  .hamburger{display:flex}
+  .nav-cta{display:none}
+  .hor-flex{flex-direction:column}
+  .gallery-strip{height:100px}
+}
+@media(max-width:560px){
+  .form-row{grid-template-columns:1fr}
+  .res-form-wrap{padding:1.4rem}
+  .stats-strip{flex-direction:column}
+  .stat-item{border-right:none;border-bottom:1px solid rgba(243,156,18,.1)}
+  .stat-item:last-child{border-bottom:none}
+}
+</style>
+</head>
+<body>
+
+<!-- FLOAT WHA -->
+<a class="float-wha" href="https://wa.me/598099000000" target="_blank">
+  💬<span class="float-wha-tip">Escribinos</span>
+</a>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a class="nav-logo" href="#hero">🍕 Ta <span>Bacana</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#pedidos">Pedidos</a></li>
+    <li><a href="#horarios">Horarios</a></li>
+    <li><a href="#reviews">Opiniones</a></li>
+    <li><a href="#reservas" class="nav-cta">Reservar</a></li>
+  </ul>
+  <div class="hamburger" id="hbg" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">🍕 Pizzas Artesanales <span class="tdot">●</span></span>
+    <span class="ticker-item">🥩 Chivito al Plato <span class="tdot">●</span></span>
+    <span class="ticker-item">🍔 Hamburguesas Caseras <span class="tdot">●</span></span>
+    <span class="ticker-item">🧀 Picadas Especiales <span class="tdot">●</span></span>
+    <span class="ticker-item">🍺 Bar Completo <span class="tdot">●</span></span>
+    <span class="ticker-item">🛒 Pedidos Online <span class="tdot">●</span></span>
+    <span class="ticker-item">🎉 Reservá tu Mesa <span class="tdot">●</span></span>
+    <span class="ticker-item">🌿 Opciones Sin TACC <span class="tdot">●</span></span>
+    <span class="ticker-item">📍 18 de Julio 1459 · Fray Bentos <span class="tdot">●</span></span>
+    <span class="ticker-item">🍕 Pizzas Artesanales <span class="tdot">●</span></span>
+    <span class="ticker-item">🥩 Chivito al Plato <span class="tdot">●</span></span>
+    <span class="ticker-item">🍔 Hamburguesas Caseras <span class="tdot">●</span></span>
+    <span class="ticker-item">🧀 Picadas Especiales <span class="tdot">●</span></span>
+    <span class="ticker-item">🍺 Bar Completo <span class="tdot">●</span></span>
+    <span class="ticker-item">🛒 Pedidos Online <span class="tdot">●</span></span>
+    <span class="ticker-item">🎉 Reservá tu Mesa <span class="tdot">●</span></span>
+    <span class="ticker-item">🌿 Opciones Sin TACC <span class="tdot">●</span></span>
+    <span class="ticker-item">📍 18 de Julio 1459 · Fray Bentos <span class="tdot">●</span></span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-arch" style="width:700px;height:700px;left:50%;top:50%;transform:translate(-50%,-50%)"></div>
+  <div class="hero-arch" style="width:960px;height:960px;left:50%;top:50%;transform:translate(-50%,-50%)"></div>
+  <p class="hero-eyebrow">Fray Bentos · Río Negro · Uruguay</p>
+  <h1 class="hero-title">Ta<br><span class="ac">Bacana.</span></h1>
+  <p class="hero-sub">Pizzería &nbsp;·&nbsp; Carnes &nbsp;·&nbsp; Bar</p>
+  <div class="hero-sep"></div>
+  <div class="hero-badges">
+    <span class="badge">🍕 Pizzas Caseras</span>
+    <span class="badge">🥩 Chivitos & Milanesas</span>
+    <span class="badge">🍺 Bar Completo</span>
+    <span class="badge">🌿 Sin TACC</span>
+    <span class="badge">🎉 Eventos & Reservas</span>
+    <span class="badge">🛒 Pedidos Online</span>
+  </div>
+  <div class="hero-cta">
+    <a href="#pedidos" class="btn-red">Pedir ahora</a>
+    <a href="#reservas" class="btn-green">💬 Reservar por WhatsApp</a>
+  </div>
+  <div class="scroll-arrow">Explorá</div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip reveal">
+  <div class="stat-item"><div class="stat-num"><span class="counter" data-target="4">0</span><span class="stat-unit">★</span></div><div class="stat-label">Calificación Google</div></div>
+  <div class="stat-item"><div class="stat-num"><span class="counter" data-target="30">0</span><span class="stat-unit">+</span></div><div class="stat-label">Pizzas en el Menú</div></div>
+  <div class="stat-item"><div class="stat-num"><span class="counter" data-target="6">0</span><span class="stat-unit"> días</span></div><div class="stat-label">Abiertos por semana</div></div>
+  <div class="stat-item"><div class="stat-num"><span class="counter" data-target="4700">0</span><span class="stat-unit">+</span></div><div class="stat-label">Seguidores</div></div>
+</div>
+
+<!-- GALLERY -->
+<div class="gallery-strip">
+  <a href="#pedidos"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Pizza"><span class="gal-label">🍕 Pizzas</span></a>
+  <a href="#pedidos"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80" alt="Hamburguesa"><span class="gal-label">🍔 Hamburguesas</span></a>
+  <a href="#pedidos"><img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=600&q=80" alt="Chivito"><span class="gal-label">🥪 Chivitos</span></a>
+  <a href="#pedidos"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Picada"><span class="gal-label">🧀 Picadas</span></a>
+  <a href="#pedidos"><img src="https://images.unsplash.com/photo-1535268647677-300dbf3d78d1?w=600&q=80" alt="Bar"><span class="gal-label">🍺 Bar</span></a>
+</div>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <p class="section-label">¿Por qué elegirnos?</p>
+  <h2 class="section-title">El lugar donde<br><span style="color:var(--dorado)">todo está bacana</span></h2>
+  <div class="divider" style="background:linear-gradient(90deg,var(--dorado),var(--naranja))"></div>
+  <div class="nos-grid reveal">
+    <div class="nos-card"><span class="nos-icon">🍕</span><h3>Pizzas Caseras</h3><p>Masa artesanal, ingredientes frescos y porciones generosas. ¡La pizza que todos recomiendan!</p></div>
+    <div class="nos-card"><span class="nos-icon">🥩</span><h3>Cocina Uruguaya</h3><p>Chivitos, milanesas y hamburguesas con el sabor genuino del Uruguay. Abundantes y accesibles.</p></div>
+    <div class="nos-card"><span class="nos-icon">🛒</span><h3>Pedidos Online</h3><p>Armá tu pedido desde la web y mandalo directo por WhatsApp. Fácil, rápido y sin llamadas.</p></div>
+    <div class="nos-card"><span class="nos-icon">🎉</span><h3>Eventos & Reservas</h3><p>Cumpleaños, despedidas, empresariales, lanzamientos, aniversarios y cocktails.</p></div>
+    <div class="nos-card"><span class="nos-icon">⚡</span><h3>Servicio Rápido</h3><p>"La rapidez del mozo es insuperable" — atención ágil y amable que nuestros clientes destacan.</p></div>
+    <div class="nos-card"><span class="nos-icon">🌿</span><h3>Sin TACC</h3><p>Opciones sin gluten para que todos disfruten sin preocupaciones. Consultá al mozo.</p></div>
+  </div>
+</section>
+
+<!-- MENÚ -->
+<section id="menu">
+  <p class="section-label">Todo lo que tenemos</p>
+  <h2 class="section-title">Nuestro <span>Menú</span></h2>
+  <div class="divider"></div>
+  <div class="menu-tabs">
+    <button class="tab-btn active" onclick="showTab('t-pizzas',this)">🍕 Pizzas</button>
+    <button class="tab-btn" onclick="showTab('t-guarn',this)">🍟 Guarniciones</button>
+    <button class="tab-btn" onclick="showTab('t-chivitos',this)">🥪 Chivitos</button>
+    <button class="tab-btn" onclick="showTab('t-hambur',this)">🍔 Hamburguesas</button>
+    <button class="tab-btn" onclick="showTab('t-panchos',this)">🌭 Panchos</button>
+    <button class="tab-btn" onclick="showTab('t-carnes',this)">🥩 Carnes</button>
+    <button class="tab-btn" onclick="showTab('t-picadas',this)">🧀 Picadas</button>
+    <button class="tab-btn" onclick="showTab('t-sand',this)">🥖 Sandwiches</button>
+    <button class="tab-btn" onclick="showTab('t-singl',this)">🌿 Sin TACC</button>
+    <button class="tab-btn" onclick="showTab('t-postres',this)">🍮 Postres</button>
+    <button class="tab-btn" onclick="showTab('t-bebidas',this)">🥤 Bebidas</button>
+    <button class="tab-btn" onclick="showTab('t-cerv',this)">🍺 Cervezas & Tragos</button>
+  </div>
+
+  <div class="menu-panel active" id="t-pizzas">
+    <p class="menu-sub">Pizzas</p>
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-top"><span class="item-name">Salsa</span><span class="item-price">$U 220</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Muzzarella</span><span class="item-price">$U 290</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Caprese</span><span class="item-price">$U 340</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Fugazza</span><span class="item-price">$U 340</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Aceitunas</span><span class="item-price">$U 340</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Jamón</span><span class="item-price">$U 340</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Panceta</span><span class="item-price">$U 340</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Choclo</span><span class="item-price">$U 340</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Huevo</span><span class="item-price">$U 340</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Longaniza</span><span class="item-price">$U 340</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Champignones</span><span class="item-price">$U 340</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Ananá</span><span class="item-price">$U 340</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Palmitos</span><span class="item-price">$U 340</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Ajo</span><span class="item-price">$U 340</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">4 Quesos</span><span class="item-price">$U 380</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Napolitana</span><span class="item-price">$U 400</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Ta Bacana (Completa)</span><span class="item-price">$U 420</span></div><span class="item-tag tag-esp">⭐ La más pedida</span></div>
+    </div>
+    <p class="menu-sub">A tu gusto</p>
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-top"><span class="item-name">2 Gustos</span><span class="item-price">$U 360</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">3 Gustos</span><span class="item-price">$U 380</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">4 Gustos</span><span class="item-price">$U 400</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Faína</span><span class="item-price">$U 100</span></div></div>
+    </div>
+  </div>
+  <div class="menu-panel" id="t-guarn">
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-top"><span class="item-name">Papas Fritas</span><span class="item-price">$U 150</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Papas Cheddar</span><span class="item-price">$U 240</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Gramajo</span><span class="item-price">$U 280</span></div><p class="item-desc">Papas fritas, huevo, cebolla, jamón, panceta, perejil</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Noissette</span><span class="item-price">$U 80</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Papas Rústicas</span><span class="item-price">$U 120</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Ensalada Mixta</span><span class="item-price">$U 160</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Ensalada Completa</span><span class="item-price">$U 160</span></div><p class="item-desc">Tomate, lechuga, huevo duro, palmitos, primavera</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Ensalada Rusa</span><span class="item-price">$U 160</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Huevo Frito</span><span class="item-price">$U 40</span></div></div>
+    </div>
+  </div>
+  <div class="menu-panel" id="t-chivitos">
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-top"><span class="item-name">Chivito al Pan</span><span class="item-price">$U 280</span></div><p class="item-desc">Lomo, jamón, muzza, lechuga, tomate, mayonesa, huevo duro</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Chivito de Pollo al Pan</span><span class="item-price">$U 280</span></div><p class="item-desc">Pollo, jamón, muzza, lechuga, tomate, mayonesa</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Chivito Canadiense al Pan</span><span class="item-price">$U 370</span></div><p class="item-desc">Carne, aceitunas, mayonesa, morrón, huevo frito, fritas</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Chivito de Pollo Canadiense</span><span class="item-price">$U 370</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Chivito al Plato</span><span class="item-price">$U 420</span></div><p class="item-desc">Lomo, jamón, lechuga, morrón, ens. rusa, fritas, huevo frito, muzza</p><span class="item-tag tag-esp">⭐ El más pedido</span></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Chivito al Plato para 2</span><span class="item-price">$U 690</span></div><span class="item-tag tag-promo">🍽️ Para compartir</span></div>
+    </div>
+  </div>
+  <div class="menu-panel" id="t-hambur">
+    <p class="menu-sub">Con fritas (salvo indicación)</p>
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-top"><span class="item-name">Hamburguesa Infantil</span><span class="item-price">$U 230</span></div><p class="item-desc">Cheddar, huevo duro, mayonesa</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Hamburguesa Simple</span><span class="item-price">$U 240</span></div><p class="item-desc">Lechuga, tomate, huevo duro, mayonesa</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">H. Simple sin fritas</span><span class="item-price">$U 160</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Hamburguesa Completa</span><span class="item-price">$U 290</span></div><p class="item-desc">Lechuga, tomate, cheddar, panceta, cebolla, huevo duro, mayo</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Hamburguesa Tabacana</span><span class="item-price">$U 290</span></div><p class="item-desc">Aros de cebolla, cheddar, panceta</p><span class="item-tag tag-esp">⭐ Especial</span></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">H. Doble Tabacana</span><span class="item-price">$U 350</span></div><p class="item-desc">Doble carne, lechuga, tomate, cheddar, panceta, cebolla</p><span class="item-tag tag-esp">⭐ Especial</span></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Hamburguesa al Plato</span><span class="item-price">$U 350</span></div><p class="item-desc">Doble carne, cheddar, panceta, cebolla, huevo frito</p></div>
+    </div>
+  </div>
+  <div class="menu-panel" id="t-panchos">
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-top"><span class="item-name">Pancho</span><span class="item-price">$U 80</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Pancho c/ Muzza</span><span class="item-price">$U 120</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Pancho c/ Panceta</span><span class="item-price">$U 120</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Pancho c/ Muzza y Panceta</span><span class="item-price">$U 130</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Pancho Ta Bacana</span><span class="item-price">$U 290</span></div><p class="item-desc">2 panchos, muzza, panceta, papas fritas, huevo frito</p><span class="item-tag tag-esp">⭐ Especial</span></div>
+    </div>
+  </div>
+  <div class="menu-panel" id="t-carnes">
+    <p class="menu-sub">Milanesas</p>
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-top"><span class="item-name">Milanesa de Carne al Plato</span><span class="item-price">$U 190</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Milanesa de Pollo al Plato</span><span class="item-price">$U 190</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Milanesa al Pan Simple</span><span class="item-price">$U 260</span></div><p class="item-desc">Mayonesa, lechuga, tomate, huevo duro</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Milanesa al Pan Completa</span><span class="item-price">$U 350</span></div><p class="item-desc">Mayo, lechuga, tomate, jamón, muzza, aceituna, morrón, papas</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Milanesa Capresse</span><span class="item-price">$U 270</span></div><p class="item-desc">Muzza, tomate y albahaca</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Milanesa 4 Quesos</span><span class="item-price">$U 270</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Milanesa Napolitana</span><span class="item-price">$U 270</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Milanesa Cheddar</span><span class="item-price">$U 290</span></div><p class="item-desc">Cheddar y panceta</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Milanesa en 2 Panes</span><span class="item-price">$U 380</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Milanesa en 2 Panes Completa</span><span class="item-price">$U 450</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Milanesa Ta Bacana</span><span class="item-price">$U 390</span></div><p class="item-desc">Jamón, muzza, panceta, cebolla, papas y 2 huevos fritos</p><span class="item-tag tag-esp">⭐ Especial</span></div>
+    </div>
+  </div>
+  <div class="menu-panel" id="t-picadas">
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-top"><span class="item-name">Picada Criolla</span><span class="item-price">$U 370</span></div><p class="item-desc">Jamón, queso, aceituna, salamín, papas fritas</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Picada Ta Bacana</span><span class="item-price">$U 630</span></div><p class="item-desc">Salamín, queso, aceitunas, noisettes, nuggetts, croquetitas, aros, arrolladitos, papas</p><span class="item-tag tag-esp">⭐ La más completa</span></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Nuggetts de Pollo</span><span class="item-price">$U 130</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Croquetitas de Papa</span><span class="item-price">$U 120</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Croquetitas Rellenas</span><span class="item-price">$U 120</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Arrolladitos Primavera</span><span class="item-price">$U 190</span></div></div>
+    </div>
+  </div>
+  <div class="menu-panel" id="t-sand">
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-top"><span class="item-name">Sandwiche Caliente</span><span class="item-price">$U 210</span></div><p class="item-desc">Jamón y queso</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Sandwiche c/ Muzza</span><span class="item-price">$U 260</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Sandwiche Napolitano</span><span class="item-price">$U 290</span></div><p class="item-desc">Tomate, huevo duro, muzzarella</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Sandwiche c/ Ananá</span><span class="item-price">$U 290</span></div><p class="item-desc">Muzzarella y ananá</p></div>
+    </div>
+  </div>
+  <div class="menu-panel" id="t-singl">
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-top"><span class="item-name">Papas Fritas</span><span class="item-price">$U 150</span></div><span class="item-tag tag-gf">🌿 Sin TACC</span></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Noisette</span><span class="item-price">$U 160</span></div><span class="item-tag tag-gf">🌿 Sin TACC</span></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Ensalada Mixta</span><span class="item-price">$U 160</span></div><span class="item-tag tag-gf">🌿 Sin TACC</span></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Pizza c/ Muzarella</span><span class="item-price">$U 260</span></div><span class="item-tag tag-gf">🌿 Sin TACC</span></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Pancho Tabacana</span><span class="item-price">$U 290</span></div><span class="item-tag tag-gf">🌿 Sin TACC</span></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Milanesa de Carne</span><span class="item-price">$U 190</span></div><span class="item-tag tag-gf">🌿 Sin TACC</span></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Chivito al Pan</span><span class="item-price">$U 290</span></div><span class="item-tag tag-gf">🌿 Sin TACC</span></div>
+    </div>
+  </div>
+  <div class="menu-panel" id="t-postres">
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-top"><span class="item-name">Palito de Agua</span><span class="item-price">$U 40</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Barrita</span><span class="item-price">$U 70</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Sandwiche de Helado</span><span class="item-price">$U 90</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Máxima</span><span class="item-price">$U 100</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Máxima Viva 0%</span><span class="item-price">$U 100</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Alfajor</span><span class="item-price">$U 90</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Cassatta</span><span class="item-price">$U 90</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Cono</span><span class="item-price">$U 110</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Lemon Pie</span><span class="item-price">$U 110</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Diamanta</span><span class="item-price">$U 190</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Flan Casero</span><span class="item-price">$U 190</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Flan con Dulce de Leche</span><span class="item-price">$U 110</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Torta de Chocolate</span><span class="item-price">$U 130</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Torta Especial</span><span class="item-price">$U 190</span></div></div>
+    </div>
+  </div>
+  <div class="menu-panel" id="t-bebidas">
+    <p class="menu-sub">Gaseosas</p>
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-top"><span class="item-name">Pepsi 1 lt.</span><span class="item-price">$U 170</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Pasos de los Toros 1 lt.</span><span class="item-price">$U 170</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Mirinda 1 lt.</span><span class="item-price">$U 170</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Pepsi 500 cc</span><span class="item-price">$U 90</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Pasos de los Toros 500 cc</span><span class="item-price">$U 90</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Mirinda 500 cc</span><span class="item-price">$U 90</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Pepsi Light 1 lt.</span><span class="item-price">$U 90</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Agua Mineral</span><span class="item-price">$U 80</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Agua Mineral c/ Gas</span><span class="item-price">$U 80</span></div></div>
+    </div>
+  </div>
+  <div class="menu-panel" id="t-cerv">
+    <p class="menu-sub">Cervezas</p>
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-top"><span class="item-name">Patricia 1 lt.</span><span class="item-price">$U 220</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Patricia Negra 1 lt.</span><span class="item-price">$U 220</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Patagonia 1 lt.</span><span class="item-price">$U 280</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Pilsen 1 lt.</span><span class="item-price">$U 200</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Stella Artois 1 lt.</span><span class="item-price">$U 240</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Stella Artois Negra 1 lt.</span><span class="item-price">$U 240</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Corona 700 cc</span><span class="item-price">$U 230</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Pilsen 330 cc</span><span class="item-price">$U 70</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Corona</span><span class="item-price">$U 150</span></div></div>
+    </div>
+    <p class="menu-sub">Whiskies Importados</p>
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-top"><span class="item-name">Johnnie Walker Red</span><span class="item-price">$U 140</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Johnnie Walker Black</span><span class="item-price">$U 190</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Sandy Mac</span><span class="item-price">$U 140</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Vat 69</span><span class="item-price">$U 100</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">100 Pipers</span><span class="item-price">$U 100</span></div></div>
+    </div>
+    <p class="menu-sub">Tragos</p>
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-top"><span class="item-name">Ron Bacardí</span><span class="item-price">$U 80</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Ron Bacardí Blanco</span><span class="item-price">$U 90</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Vodka Smirnoff</span><span class="item-price">$U 110</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Gin</span><span class="item-price">$U 80</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Martini</span><span class="item-price">$U 70</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Martini Rosso</span><span class="item-price">$U 70</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Fernet Branca</span><span class="item-price">$U 70</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Amarga</span><span class="item-price">$U 70</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PEDIDOS -->
+<section id="pedidos">
+  <p class="section-label">¿Querés comer en casa?</p>
+  <h2 class="section-title">Pedidos <span>Online</span></h2>
+  <div class="divider"></div>
+  <div class="pedidos-layout">
+
+    <!-- PRODUCTOS -->
+    <div id="prodSide">
+      <div class="cat-tabs">
+        <button class="cat-btn active" onclick="showCat('c-pizzas',this)">🍕 Pizzas</button>
+        <button class="cat-btn" onclick="showCat('c-chivitos',this)">🥪 Chivitos</button>
+        <button class="cat-btn" onclick="showCat('c-hambur',this)">🍔 Hamburguesas</button>
+        <button class="cat-btn" onclick="showCat('c-carnes',this)">🥩 Carnes</button>
+        <button class="cat-btn" onclick="showCat('c-panchos',this)">🌭 Panchos</button>
+        <button class="cat-btn" onclick="showCat('c-picadas',this)">🧀 Picadas</button>
+        <button class="cat-btn" onclick="showCat('c-sand',this)">🥖 Sandwiches</button>
+        <button class="cat-btn" onclick="showCat('c-guarn',this)">🍟 Guarniciones</button>
+        <button class="cat-btn" onclick="showCat('c-bebidas',this)">🥤 Bebidas</button>
+        <button class="cat-btn" onclick="showCat('c-postres',this)">🍮 Postres</button>
+      </div>
+      <div class="cat-panel active" id="c-pizzas"><div class="prod-grid" id="pg-pizzas"></div></div>
+      <div class="cat-panel" id="c-chivitos"><div class="prod-grid" id="pg-chivitos"></div></div>
+      <div class="cat-panel" id="c-hambur"><div class="prod-grid" id="pg-hambur"></div></div>
+      <div class="cat-panel" id="c-carnes"><div class="prod-grid" id="pg-carnes"></div></div>
+      <div class="cat-panel" id="c-panchos"><div class="prod-grid" id="pg-panchos"></div></div>
+      <div class="cat-panel" id="c-picadas"><div class="prod-grid" id="pg-picadas"></div></div>
+      <div class="cat-panel" id="c-sand"><div class="prod-grid" id="pg-sand"></div></div>
+      <div class="cat-panel" id="c-guarn"><div class="prod-grid" id="pg-guarn"></div></div>
+      <div class="cat-panel" id="c-bebidas"><div class="prod-grid" id="pg-bebidas"></div></div>
+      <div class="cat-panel" id="c-postres"><div class="prod-grid" id="pg-postres"></div></div>
+    </div>
+
+    <!-- CARRITO -->
+    <div class="cart-wrap" id="cartWrap">
+      <div class="cart-box">
+        <div class="cart-header">
+          <span class="cart-title">🛒 Tu pedido</span>
+          <span class="cart-badge" id="cartBadge">0 items</span>
+        </div>
+        <div class="cart-items" id="cartItems">
+          <div class="cart-empty"><span class="cart-empty-icon">🍕</span>Agregá productos<br>para empezar</div>
+        </div>
+        <div class="cart-footer">
+          <div class="cart-total-row">
+            <span class="cart-total-label">Total estimado</span>
+            <span class="cart-total-num" id="cartTotal">$U 0</span>
+          </div>
+          <div class="cart-form">
+            <input type="text" id="pedNombre" placeholder="Tu nombre *"/>
+            <input type="tel" id="pedTel" placeholder="Tu teléfono *"/>
+            <select id="pedTipo" onchange="toggleDir()">
+              <option value="delivery">🛵 Delivery a domicilio</option>
+              <option value="retiro">🏠 Retiro en el local</option>
+            </select>
+            <input type="text" id="pedDir" placeholder="Dirección de entrega *"/>
+            <textarea id="pedNotas" rows="2" placeholder="Notas del pedido (opcional)..."></textarea>
+          </div>
+          <button class="btn-send-order" id="btnOrder" onclick="enviarPedido()" disabled>
+            💬 Enviar Pedido por WhatsApp
+          </button>
+          <button class="btn-clear-cart" onclick="vaciarCarrito()">🗑 Vaciar carrito</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAB CARRITO MOBILE -->
+<div class="cart-fab" id="cartFab" onclick="toggleCartMobile()">
+  🛒 Mi pedido <span class="fab-num" id="fabNum">0</span>
+</div>
+
+<!-- HORARIOS -->
+<section id="horarios">
+  <p class="section-label">Estamos esperándote</p>
+  <h2 class="section-title">Horarios &amp; Contacto</h2>
+  <div class="divider" style="background:linear-gradient(90deg,var(--dorado2),#fff)"></div>
+  <div class="hor-flex reveal">
+    <div class="hor-table">
+      <div class="hor-row"><span class="hor-dia">Lunes</span><span class="hor-hora">20:00 – 00:00</span></div>
+      <div class="hor-row hor-cerrado"><span class="hor-dia">Martes</span><span class="hor-hora">Cerrado</span></div>
+      <div class="hor-row"><span class="hor-dia">Miércoles</span><span class="hor-hora">20:00 – 00:00</span></div>
+      <div class="hor-row"><span class="hor-dia">Jueves</span><span class="hor-hora">20:00 – 00:00</span></div>
+      <div class="hor-row"><span class="hor-dia">Viernes</span><span class="hor-hora">20:00 – 00:00</span></div>
+      <div class="hor-row"><span class="hor-dia">Sábado</span><span class="hor-hora">20:00 – 00:00</span></div>
+      <div class="hor-row"><span class="hor-dia">Domingo</span><span class="hor-hora">20:00 – 00:00</span></div>
+    </div>
+    <div class="hor-info">
+      <div class="info-box"><h3>📍 Dirección</h3><p>18 de Julio 1459<br>65000 Fray Bentos<br>Departamento de Río Negro, Uruguay</p></div>
+      <div class="info-box"><h3>🎉 Eventos</h3><p>Reserva de sectores para cumpleaños, despedidas, cenas de fin de año, eventos empresariales, lanzamientos y cocktails.</p></div>
+      <div class="info-box"><h3>💬 Reservas y Pedidos</h3><p>Usá los formularios de la web o escribinos directamente por WhatsApp. Respondemos a la brevedad.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <p class="section-label">Lo que dicen de nosotros</p>
+  <h2 class="section-title">Opiniones <span>Reales</span></h2>
+  <div class="divider"></div>
+  <div class="reviews-grid reveal">
+    <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">Excelente pizza, servicio y precio acorde con la calidad. Ambiente agradable. Porciones pensadas para dos personas. Muy recomendable.</p><div class="review-author">Anna Fenocchio</div><div class="review-date">Google Maps · Local Guide</div></div>
+    <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">Todo muy rico y abundante. Lindo ambiente y buenos precios. La pizza espectacular y la atención un 10!</p><div class="review-author">Valeria Giraldez</div><div class="review-date">Google Maps</div></div>
+    <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">Muy buen ambiente. Los mozos muy amables y la atención ultra rápida. Chivito al plato abundante y muy rico. Precios sumamente moderados.</p><div class="review-author">Adriana Rodriguez</div><div class="review-date">Google Maps · Comida 5/5 · Servicio 5/5</div></div>
+    <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">La rapidez del mozo es insuperable. Extremadamente atento y ágil. La comida riquísima y los precios muy buenos.</p><div class="review-author">Alejandra Silveira</div><div class="review-date">Google Maps · Local Guide</div></div>
+    <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">Lindo ambiente, buena comida y atención. Excelente relación precio/producto. Muy recomendable.</p><div class="review-author">Mario Burgos</div><div class="review-date">Google Maps</div></div>
+    <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">Menú variado: pizzas, milas, chivitos, picadas y hamburguesas. Platos abundantes, especialmente el chivito al plato.</p><div class="review-author">Paola Pastor</div><div class="review-date">Google Maps · 393 opiniones</div></div>
+  </div>
+</section>
+
+<!-- RESERVAS -->
+<section id="reservas">
+  <p class="section-label">¿Querés asegurar tu lugar?</p>
+  <h2 class="section-title">Reservá tu <span style="color:var(--dorado)">Mesa</span></h2>
+  <div class="divider" style="background:linear-gradient(90deg,var(--dorado),var(--naranja))"></div>
+  <div class="res-layout reveal">
+    <div class="res-info">
+      <div class="res-card"><span class="res-icon">🕐</span><div><h4>Horario de atención</h4><p>Lun, Mié–Dom: 20:00 a 00:00<br>Solo Martes: Cerrado</p></div></div>
+      <div class="res-card"><span class="res-icon">📍</span><div><h4>Dónde estamos</h4><p>18 de Julio 1459<br>Fray Bentos, Río Negro</p></div></div>
+      <div class="res-card"><span class="res-icon">🎉</span><div><h4>Eventos especiales</h4><p>Cumpleaños · Despedidas<br>Empresariales · Cocktails<br>Lanzamientos · Conferencias</p></div></div>
+      <div class="res-card"><span class="res-icon">💬</span><div><h4>¿Cómo funciona?</h4><p>Completá el formulario y al enviar <strong>se abre WhatsApp</strong> con tu reserva lista. ¡Así de fácil!</p></div></div>
+    </div>
+    <div class="res-form-wrap">
+      <div class="form-title">📋 Datos de tu reserva</div>
+      <form class="res-form" id="resForm" onsubmit="enviarReserva(event)">
+        <div class="form-row">
+          <div class="form-group"><label>Nombre completo *</label><input type="text" id="resNombre" placeholder="Ej: Juan Pérez" required/></div>
+          <div class="form-group"><label>Teléfono / WhatsApp *</label><input type="tel" id="resTel" placeholder="Ej: 099 123 456" required/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Fecha *</label><input type="date" id="resFecha" required/></div>
+          <div class="form-group"><label>Hora de llegada *</label>
+            <select id="resHora" required>
+              <option value="" disabled selected>Seleccioná</option>
+              <option>20:00</option><option>20:30</option><option>21:00</option>
+              <option>21:30</option><option>22:00</option><option>22:30</option><option>23:00</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Personas *</label>
+            <select id="resPersonas" required>
+              <option value="" disabled selected>¿Cuántos son?</option>
+              <option>1 persona</option><option>2 personas</option><option>3 personas</option>
+              <option>4 personas</option><option>5 personas</option><option>6 personas</option>
+              <option>7–10 personas</option><option>11–20 personas</option><option>Más de 20 personas</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Ocasión</label>
+            <select id="resOcasion">
+              <option value="Cena normal" selected>Cena normal</option>
+              <option>Cumpleaños 🎂</option><option>Despedida</option><option>Aniversario</option>
+              <option>Reunión empresarial</option><option>Evento / Cocktail</option>
+              <option>Lanzamiento de producto</option><option>Cena de fin de año</option><option>Otro</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group full"><label>Preferencia de sector</label>
+          <div class="sector-opts">
+            <label class="sector-chip"><input type="radio" name="sector" value="Interior" checked/><span>🏠 Interior</span></label>
+            <label class="sector-chip"><input type="radio" name="sector" value="Exterior"/><span>🌿 Exterior</span></label>
+            <label class="sector-chip"><input type="radio" name="sector" value="Indiferente"/><span>↔️ Indiferente</span></label>
+          </div>
+        </div>
+        <div class="form-group full"><label>Pedidos especiales</label>
+          <textarea id="resNotas" rows="3" placeholder="¿Torta de cumpleaños? ¿Menú sin TACC? Contanos..."></textarea>
+        </div>
+        <button type="submit" class="btn-reserve">
+          <span style="font-size:1.3rem">💬</span> Enviar Reserva por WhatsApp
+        </button>
+        <p class="wha-note">Al hacer clic se abre <strong>WhatsApp</strong> con tu reserva lista para enviar.</p>
+      </form>
+      <div class="res-success" id="resSuccess">
+        <div class="success-icon">🎉</div>
+        <h3>¡Todo listo!</h3>
+        <p>Tu reserva fue preparada, <strong id="resNombreOk"></strong>.<br>WhatsApp se abrió con tu mensaje listo.</p>
+        <a id="resWhaLink" href="#" target="_blank" class="btn-wha-link">💬 Abrir WhatsApp</a>
+        <button class="btn-new" onclick="nuevaReserva()">Hacer otra reserva</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">🍕 Ta Bacana</div>
+      <p class="footer-tagline">Pizzería · Carnes · Bar</p>
+      <p>El sabor que te enamora, en el corazón de Fray Bentos. Abrimos todos los días excepto martes, de 20 a 00 hs.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navegación</h4>
+      <ul>
+        <li><a href="#hero">Inicio</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#pedidos">Pedidos</a></li>
+        <li><a href="#horarios">Horarios</a></li>
+        <li><a href="#reviews">Opiniones</a></li>
+        <li><a href="#reservas">Reservas</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <p>📍 18 de Julio 1459<br>Fray Bentos, Río Negro<br>Uruguay<br><br>💬 WhatsApp (próximamente)<br><br>⏰ Lun · Mié–Dom · 20:00–00:00<br>❌ Martes: Cerrado</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Ta Bacana — Hecho con <span>♥</span> en Fray Bentos, Uruguay</p>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════
+   NÚMERO WHATSAPP
+   Cambiá este valor cuando tengan el número real
+   Formato: 598 + número sin espacios
+═══════════════════════════════════════════════════ */
+var WHA = '598099000000';
+
+/* ═══════════════ NAV ═══════════════════════════ */
+window.addEventListener('scroll', function(){
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 40);
+});
+function toggleNav(){
+  document.getElementById('navLinks').classList.toggle('open');
+  document.getElementById('hbg').classList.toggle('open');
+}
+
+/* ═══════════════ EMBERS ════════════════════════ */
+(function(){
+  var hero = document.getElementById('hero');
+  var cols = ['#f39c12','#e67e22','#c0392b','#ffd47a','rgba(255,255,255,.8)'];
+  for(var i = 0; i < 26; i++){
+    var e = document.createElement('div');
+    e.className = 'ember';
+    var s = Math.random()*5+2;
+    e.style.cssText = 'width:'+s+'px;height:'+s+'px;background:'+cols[Math.floor(Math.random()*cols.length)]+';left:'+Math.random()*100+'%;bottom:'+Math.random()*20+'%;--dur:'+(Math.random()*8+6)+'s;--delay:'+(Math.random()*12)+'s;--drift:'+(Math.random()*120-60)+'px';
+    hero.appendChild(e);
+  }
+})();
+
+/* ═══════════════ COUNTERS ══════════════════════ */
+function animCounter(el){
+  var target = +el.getAttribute('data-target');
+  var step = target / (1800/16);
+  var cur = 0;
+  var t = setInterval(function(){
+    cur += step;
+    if(cur >= target){ cur = target; clearInterval(t); }
+    el.textContent = target >= 100 ? Math.round(cur).toLocaleString('es') : Math.round(cur*10)/10;
+  }, 16);
+}
+var cObs = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.counter').forEach(animCounter);
+      cObs.unobserve(e.target);
+    }
+  });
+}, {threshold:.3});
+document.querySelectorAll('.stats-strip').forEach(function(el){ cObs.observe(el); });
+
+/* ═══════════════ REVEAL ════════════════════════ */
+var rObs = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el){ rObs.observe(el); });
+
+/* ═══════════════ MENU TABS ═════════════════════ */
+function showTab(id, btn){
+  document.querySelectorAll('.menu-panel').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ═══════════════ PEDIDOS CATS ══════════════════ */
+function showCat(id, btn){
+  document.querySelectorAll('.cat-panel').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.cat-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ═══════════════ CATÁLOGO ══════════════════════ */
+var MENU = {
+  pizzas:[
+    {n:'Salsa',p:220},{n:'Muzzarella',p:290},{n:'Caprese',p:340},
+    {n:'Fugazza',p:340},{n:'Aceitunas',p:340},{n:'Jamón',p:340},
+    {n:'Panceta',p:340},{n:'Choclo',p:340},{n:'Huevo',p:340},
+    {n:'Longaniza',p:340},{n:'Champignones',p:340},{n:'Ananá',p:340},
+    {n:'Palmitos',p:340},{n:'Ajo',p:340},{n:'4 Quesos',p:380},
+    {n:'Napolitana',p:400},{n:'Ta Bacana (Completa)',p:420},
+    {n:'2 Gustos',p:360},{n:'3 Gustos',p:380},{n:'4 Gustos',p:400},{n:'Faína',p:100}
+  ],
+  chivitos:[
+    {n:'Chivito al Pan',p:280,d:'Lomo, jamón, muzza, lechuga, tomate, mayonesa'},
+    {n:'Chivito de Pollo al Pan',p:280,d:'Pollo, jamón, muzza, lechuga, tomate'},
+    {n:'Chivito Canadiense al Pan',p:370,d:'Carne, aceitunas, morrón, huevo frito, fritas'},
+    {n:'Chivito de Pollo Canadiense',p:370},
+    {n:'Chivito al Plato',p:420,d:'Lomo, jamón, lechuga, morrón, ens. rusa, fritas, muzza'},
+    {n:'Chivito al Plato para 2',p:690}
+  ],
+  hambur:[
+    {n:'Hamburguesa Infantil',p:230,d:'Cheddar, huevo duro, mayonesa'},
+    {n:'Hamburguesa Simple',p:240,d:'Lechuga, tomate, huevo duro, mayonesa'},
+    {n:'H. Simple sin fritas',p:160},
+    {n:'Hamburguesa Completa',p:290,d:'Lechuga, tomate, cheddar, panceta, cebolla, mayo'},
+    {n:'Hamburguesa Tabacana',p:290,d:'Aros de cebolla, cheddar, panceta'},
+    {n:'H. Doble Tabacana',p:350,d:'Doble carne, cheddar, panceta, cebolla, huevo'},
+    {n:'Hamburguesa al Plato',p:350,d:'Doble carne, cheddar, panceta, cebolla, huevo frito'}
+  ],
+  carnes:[
+    {n:'Milanesa de Carne al Plato',p:190},{n:'Milanesa de Pollo al Plato',p:190},
+    {n:'Milanesa al Pan Simple',p:260,d:'Mayo, lechuga, tomate, huevo duro'},
+    {n:'Milanesa al Pan Completa',p:350,d:'Mayo, lechuga, tomate, jamón, muzza, morrón'},
+    {n:'Milanesa Capresse',p:270,d:'Muzza, tomate y albahaca'},
+    {n:'Milanesa 4 Quesos',p:270},{n:'Milanesa Napolitana',p:270},
+    {n:'Milanesa Cheddar',p:290,d:'Cheddar y panceta'},
+    {n:'Milanesa en 2 Panes',p:380},{n:'Milanesa en 2 Panes Completa',p:450},
+    {n:'Milanesa Ta Bacana',p:390,d:'Jamón, muzza, panceta, cebolla, papas y 2 huevos fritos'}
+  ],
+  panchos:[
+    {n:'Pancho',p:80},{n:'Pancho c/ Muzza',p:120},
+    {n:'Pancho c/ Panceta',p:120},{n:'Pancho c/ Muzza y Panceta',p:130},
+    {n:'Pancho Ta Bacana',p:290,d:'2 panchos, muzza, panceta, papas, huevo frito'}
+  ],
+  picadas:[
+    {n:'Picada Criolla',p:370,d:'Jamón, queso, aceituna, salamín, papas fritas'},
+    {n:'Picada Ta Bacana',p:630,d:'Salamín, queso, aceitunas, noisettes, nuggetts, croquetitas, aros, papas'},
+    {n:'Nuggetts de Pollo',p:130},{n:'Croquetitas de Papa',p:120},
+    {n:'Croquetitas Rellenas',p:120},{n:'Arrolladitos Primavera',p:190}
+  ],
+  sand:[
+    {n:'Sandwiche Caliente',p:210,d:'Jamón y queso'},
+    {n:'Sandwiche c/ Muzza',p:260},
+    {n:'Sandwiche Napolitano',p:290,d:'Tomate, huevo duro, muzzarella'},
+    {n:'Sandwiche c/ Ananá',p:290,d:'Muzzarella y ananá'}
+  ],
+  guarn:[
+    {n:'Papas Fritas',p:150},{n:'Papas Cheddar',p:240},
+    {n:'Gramajo',p:280,d:'Papas, huevo, cebolla, jamón, panceta, perejil'},
+    {n:'Noissette',p:80},{n:'Papas Rústicas',p:120},
+    {n:'Ensalada Mixta',p:160},{n:'Ensalada Completa',p:160},
+    {n:'Ensalada Rusa',p:160},{n:'Huevo Frito',p:40}
+  ],
+  bebidas:[
+    {n:'Pepsi 1 lt.',p:170},{n:'Pasos de los Toros 1 lt.',p:170},
+    {n:'Mirinda 1 lt.',p:170},{n:'Pepsi 500 cc',p:90},
+    {n:'Pasos de los Toros 500 cc',p:90},{n:'Mirinda 500 cc',p:90},
+    {n:'Pepsi Light 1 lt.',p:90},{n:'Agua Mineral',p:80},{n:'Agua c/ Gas',p:80},
+    {n:'Patricia 1 lt.',p:220},{n:'Patagonia 1 lt.',p:280},
+    {n:'Pilsen 1 lt.',p:200},{n:'Stella Artois 1 lt.',p:240},
+    {n:'Corona 700 cc',p:230},{n:'Pilsen 330 cc',p:70},{n:'Corona',p:150}
+  ],
+  postres:[
+    {n:'Palito de Agua',p:40},{n:'Barrita',p:70},{n:'Sandwiche de Helado',p:90},
+    {n:'Máxima',p:100},{n:'Máxima Viva 0%',p:100},{n:'Alfajor',p:90},
+    {n:'Cassatta',p:90},{n:'Cono',p:110},{n:'Lemon Pie',p:110},
+    {n:'Diamanta',p:190},{n:'Flan Casero',p:190},
+    {n:'Flan con Dulce de Leche',p:110},{n:'Torta de Chocolate',p:130},
+    {n:'Torta Especial',p:190}
+  ]
+};
+
+/* ═══════════════ CARRITO STATE ═════════════════ */
+var carrito = {};   /* key: "cat_idx"  value: {n, p, qty} */
+
+/* ═══════════════ RENDER PRODUCTOS ═════════════ */
+function renderProductos(){
+  Object.keys(MENU).forEach(function(cat){
+    var grid = document.getElementById('pg-'+cat);
+    if(!grid) return;
+    var html = '';
+    MENU[cat].forEach(function(prod, idx){
+      var key = cat+'_'+idx;
+      html += '<div class="prod-card" id="card-'+key+'">';
+      html += '<div class="prod-top">';
+      html += '<span class="prod-nombre">'+prod.n+'</span>';
+      html += '<span class="prod-precio">$U '+prod.p+'</span>';
+      html += '</div>';
+      if(prod.d) html += '<p class="prod-desc">'+prod.d+'</p>';
+      html += '<div class="prod-footer">';
+      html += '<div class="qty-ctrl">';
+      html += '<button class="qty-btn" onclick="changeQty(\''+key+'\',\''+prod.n.replace(/'/g,"\\'") +'\','+prod.p+',-1)">−</button>';
+      html += '<span class="qty-num" id="qn-'+key+'">0</span>';
+      html += '<button class="qty-btn" onclick="changeQty(\''+key+'\',\''+prod.n.replace(/'/g,"\\'") +'\','+prod.p+',1)">+</button>';
+      html += '</div>';
+      html += '<button class="btn-add" id="ba-'+key+'" onclick="changeQty(\''+key+'\',\''+prod.n.replace(/'/g,"\\'")+'\','+prod.p+',1)">+ Agregar</button>';
+      html += '</div>';
+      html += '</div>';
+    });
+    grid.innerHTML = html;
+  });
+}
+
+/* ═══════════════ CAMBIAR CANTIDAD ══════════════ */
+function changeQty(key, nombre, precio, delta){
+  if(!carrito[key]) carrito[key] = {n:nombre, p:precio, qty:0};
+  carrito[key].qty = Math.max(0, carrito[key].qty + delta);
+  if(carrito[key].qty === 0) delete carrito[key];
+
+  var qEl = document.getElementById('qn-'+key);
+  var bEl = document.getElementById('ba-'+key);
+  if(qEl) qEl.textContent = carrito[key] ? carrito[key].qty : 0;
+  if(bEl){
+    var inCart = carrito[key] && carrito[key].qty > 0;
+    if(inCart){
+      bEl.classList.add('in-cart');
+      bEl.textContent = '✓ '+carrito[key].qty;
+    } else {
+      bEl.classList.remove('in-cart');
+      bEl.textContent = '+ Agregar';
+    }
+  }
+  renderCarrito();
+}
+
+/* ═══════════════ RENDER CARRITO ════════════════ */
+function renderCarrito(){
+  var keys = Object.keys(carrito);
+  var totalQty = 0;
+  var totalPrecio = 0;
+  keys.forEach(function(k){
+    totalQty += carrito[k].qty;
+    totalPrecio += carrito[k].p * carrito[k].qty;
+  });
+
+  document.getElementById('cartBadge').textContent = totalQty + (totalQty===1?' item':' items');
+  document.getElementById('cartTotal').textContent = '$U ' + totalPrecio.toLocaleString('es');
+  document.getElementById('btnOrder').disabled = (totalQty === 0);
+
+  var fab = document.getElementById('cartFab');
+  var fabNum = document.getElementById('fabNum');
+  fabNum.textContent = totalQty;
+  if(totalQty > 0) fab.style.display = 'flex';
+  else { fab.style.display = 'none'; }
+
+  var itemsEl = document.getElementById('cartItems');
+  if(keys.length === 0){
+    itemsEl.innerHTML = '<div class="cart-empty"><span class="cart-empty-icon">🍕</span>Agregá productos<br>para empezar</div>';
+    return;
+  }
+  var html = '';
+  keys.forEach(function(k){
+    var item = carrito[k];
+    html += '<div class="cart-item">';
+    html += '<span class="ci-name">'+item.n+'</span>';
+    html += '<span class="ci-qty">×'+item.qty+'</span>';
+    html += '<span class="ci-price">$U '+(item.p*item.qty).toLocaleString('es')+'</span>';
+    html += '<button class="ci-del" onclick="quitarItem(\''+k+'\')">✕</button>';
+    html += '</div>';
+  });
+  itemsEl.innerHTML = html;
+}
+
+/* ═══════════════ QUITAR ITEM ═══════════════════ */
+function quitarItem(key){
+  if(!carrito[key]) return;
+  var qEl = document.getElementById('qn-'+key);
+  var bEl = document.getElementById('ba-'+key);
+  if(qEl) qEl.textContent = '0';
+  if(bEl){ bEl.classList.remove('in-cart'); bEl.textContent = '+ Agregar'; }
+  delete carrito[key];
+  renderCarrito();
+}
+
+/* ═══════════════ VACIAR CARRITO ════════════════ */
+function vaciarCarrito(){
+  Object.keys(carrito).forEach(function(k){ quitarItem(k); });
+}
+
+/* ═══════════════ TOGGLE DIRECCIÓN ═════════════ */
+function toggleDir(){
+  var tipo = document.getElementById('pedTipo').value;
+  document.getElementById('pedDir').style.display = tipo==='delivery' ? 'block' : 'none';
+}
+
+/* ═══════════════ ENVIAR PEDIDO WHA ═════════════ */
+function enviarPedido(){
+  var nombre = document.getElementById('pedNombre').value.trim();
+  var tel    = document.getElementById('pedTel').value.trim();
+  var tipo   = document.getElementById('pedTipo').value;
+  var dir    = document.getElementById('pedDir').value.trim();
+  var notas  = document.getElementById('pedNotas').value.trim();
+
+  if(!nombre){ document.getElementById('pedNombre').focus(); return; }
+  if(!tel)   { document.getElementById('pedTel').focus(); return; }
+  if(tipo==='delivery' && !dir){ document.getElementById('pedDir').focus(); return; }
+
+  var keys  = Object.keys(carrito);
+  var total = keys.reduce(function(s,k){ return s + carrito[k].p * carrito[k].qty; }, 0);
+  var tipoLeg = tipo==='delivery' ? '🛵 Delivery' : '🏠 Retiro en el local';
+
+  var lineas = keys.map(function(k){
+    var item = carrito[k];
+    return '  • '+item.n+' ×'+item.qty+' — $U '+(item.p*item.qty).toLocaleString('es');
+  }).join('\n');
+
+  var partes = [
+    '🍕 *PEDIDO — TA BACANA*', '',
+    '👤 *Nombre:* '+nombre,
+    '📱 *Teléfono:* '+tel,
+    '📦 *Tipo:* '+tipoLeg,
+    tipo==='delivery' ? '📍 *Dirección:* '+dir : '',
+    '',
+    '*📋 Productos:*',
+    lineas,
+    '',
+    '💰 *Total estimado:* $U '+total.toLocaleString('es'),
+    notas ? '📝 *Notas:* '+notas : '',
+    '',
+    '_Pedido enviado desde tabacana.com_'
+  ].filter(function(l){ return l !== ''; }).join('\n');
+
+  window.open('https://wa.me/'+WHA+'?text='+encodeURIComponent(partes), '_blank');
+}
+
+/* ═══════════════ CARRITO MOBILE ════════════════ */
+function toggleCartMobile(){
+  document.getElementById('cartWrap').classList.toggle('open');
+}
+
+/* ═══════════════ RESERVA → WHA ═════════════════ */
+document.getElementById('resFecha').min = new Date().toISOString().split('T')[0];
+
+function enviarReserva(e){
+  e.preventDefault();
+  var nombre   = document.getElementById('resNombre').value.trim();
+  var tel      = document.getElementById('resTel').value.trim();
+  var fecha    = document.getElementById('resFecha').value;
+  var hora     = document.getElementById('resHora').value;
+  var personas = document.getElementById('resPersonas').value;
+  var ocasion  = document.getElementById('resOcasion').value;
+  var sector   = document.querySelector('input[name="sector"]:checked').value;
+  var notas    = document.getElementById('resNotas').value.trim();
+
+  var fo = new Date(fecha+'T00:00:00');
+  var dias  = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  var meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  var fechaLeg = dias[fo.getDay()]+' '+fo.getDate()+' de '+meses[fo.getMonth()];
+
+  var msg = [
+    '🍕 *RESERVA — TA BACANA*','',
+    '👤 *Nombre:* '+nombre,
+    '📱 *Teléfono:* '+tel,
+    '📅 *Fecha:* '+fechaLeg,
+    '🕐 *Hora:* '+hora+' hs',
+    '👥 *Personas:* '+personas,
+    '🎉 *Ocasión:* '+ocasion,
+    '🪑 *Sector:* '+sector,
+    notas ? '📝 *Notas:* '+notas : '',
+    '','_Enviado desde tabacana.com_'
+  ].filter(function(l){ return l!==''; }).join('\n');
+
+  var url = 'https://wa.me/'+WHA+'?text='+encodeURIComponent(msg);
+
+  document.getElementById('resForm').style.display = 'none';
+  var s = document.getElementById('resSuccess');
+  s.classList.add('show');
+  document.getElementById('resNombreOk').textContent = nombre;
+  document.getElementById('resWhaLink').href = url;
+  window.open(url,'_blank');
+}
+
+function nuevaReserva(){
+  document.getElementById('resForm').reset();
+  document.getElementById('resForm').style.display = 'flex';
+  document.getElementById('resSuccess').classList.remove('show');
+}
+
+/* ═══════════════ INIT ══════════════════════════ */
+renderProductos();
+renderCarrito();
+toggleDir();
+</script>
+</body>
+</html>
